@@ -24,6 +24,7 @@
 | `compose.yaml` | 基本の設定。画面もGPUも使わない |
 | `compose.gui.yaml` | 画面を使うときに加える |
 | `compose.gpu.yaml` | GPUで描画するときに加える |
+| `compose.restricted.yaml`、`firewall/` | 内部ネットワークへの接続を止めるときに使う（[02](02_network-restriction.md)） |
 | `ros-env` | ROS 2とワークスペースの設定を読んでから、コマンドを実行する |
 | `ws-deps` | `package.xml` に書かれた依存パッケージを入れる |
 

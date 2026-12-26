@@ -1,0 +1,9 @@
+# Give the network a name that firewall/ros2-firewall.nft matches. This file
+# alone blocks nothing: turn the firewall on first. See
+# doc/02_network-restriction.md.
+networks:
+  default:
+    driver_opts:
+      # At most 15 characters, starting with ros2-, and different for every
+      # project that runs at the same time
+      com.docker.network.bridge.name: ${ROS2_BRIDGE:-ros2-devenv}

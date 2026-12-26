@@ -1,0 +1,39 @@
+#!/usr/sbin/nft -f
+# Keep the ROS 2 containers away from this host and from every private network.
+# The internet stays reachable. Only bridges named ros2-* are affected, as set
+# in compose.restricted.yaml. Use ros2-firewall.sh to turn it on and off. See doc/02_network-restriction.md.
+
+# Create it first, so that deleting works on the first run as well
+table inet ros2_guard
+delete table inet ros2_guard
+
+table inet ros2_guard {
+    set private4 {
+        type ipv4_addr
+        flags interval
+        elements = {
+            0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16,
+            172.16.0.0/12, 192.0.0.0/24, 192.168.0.0/16, 198.18.0.0/15, 224.0.0.0/3
+        }
+    }
+
+    # From a container to the host itself
+    chain input {
+        type filter hook input priority filter - 10; policy accept;
+        # Answers, for example to a connection to a published port
+        iifname "ros2-*" ct state established,related accept
+        iifname "ros2-*" counter reject
+    }
+
+    # From a container to anywhere else
+    chain forward {
+        type filter hook forward priority filter - 10; policy accept;
+        iifname "ros2-*" ct state established,related accept
+        # Within one network, on hosts where bridged packets pass this chain.
+        # Docker itself keeps different networks apart.
+        iifname "ros2-*" oifname "ros2-*" accept
+        iifname "ros2-*" ip daddr @private4 counter reject
+        # The containers have no IPv6 address; refuse it in case that changes
+        iifname "ros2-*" meta nfproto ipv6 counter reject
+    }
+}

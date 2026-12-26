@@ -98,6 +98,11 @@ docker compose exec dev ros-env gz sim shapes.sdf
 
 画面がなくても、Gazeboは `gz sim -s --headless-rendering` でカメラなどのセンサーを含めて動く。
 
+### 内部ネットワークへの接続を止める
+
+生成AIが書いたコードなどを動かすときに、PCと内部ネットワークへの接続を止められる。インターネットには接続できる。
+設定の方法は [doc/02_network-restriction.md](doc/02_network-restriction.md) にある。
+
 ## プロジェクトごとの環境を作る
 
 必要なパッケージを加えたイメージを、別のリポジトリに作る。
