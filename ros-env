@@ -1,0 +1,7 @@
+#!/bin/bash
+# Load ROS and, once it is built, the workspace. Then run the given command:
+#   ros-env ros2 topic list
+# Interactive shells source this file instead (see the Dockerfile).
+. /opt/ros/lyrical/setup.bash
+if [ -f /ws/install/setup.bash ]; then . /ws/install/setup.bash; fi
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then exec "$@"; fi

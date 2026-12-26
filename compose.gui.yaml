@@ -1,0 +1,13 @@
+# Show windows on the X11 display of the host.
+services:
+  dev:
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      # The directory is mounted, not the socket, so that a restart of the X
+      # server is picked up without a new container
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: true
+        bind: {create_host_path: false}

@@ -1,0 +1,22 @@
+# Settings of this machine
+.env
+.env.*
+!.env.example
+
+# The workspace holds other repositories; keep only the empty folder
+/ws/*
+!/ws/src/
+/ws/src/*
+!/ws/src/.gitkeep
+
+# Keys and logs
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]

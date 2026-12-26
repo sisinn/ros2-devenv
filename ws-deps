@@ -1,0 +1,8 @@
+#!/bin/bash
+# Install the apt packages that the package.xml files in /ws/src ask for.
+# Needs root: docker compose exec -u root dev ws-deps
+# They are lost when the container is recreated; run it again after that.
+set -eu
+apt-get update
+rosdep update
+rosdep install --rosdistro lyrical --from-paths /ws/src --ignore-src -y

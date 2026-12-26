@@ -1,0 +1,27 @@
+# Common environment for ROS 2 development. This file alone needs neither a
+# display nor a GPU. Add compose.gui.yaml and compose.gpu.yaml through
+# COMPOSE_FILE in .env. See README.md.
+name: ros2-devenv
+
+services:
+  dev:
+    image: ros-dev:lyrical
+    build:
+      context: .
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    shm_size: 1g
+    volumes:
+      - type: bind
+        source: ${ROS_WS:-./ws}
+        target: /ws
+        bind: {create_host_path: false}
+      - home:/home/ubuntu
+
+volumes:
+  home:

@@ -1,0 +1,6 @@
+# Draw on an AMD or Intel GPU with Mesa. Only the render node is passed:
+# enough to draw, but no control of the display.
+services:
+  dev:
+    devices: ["${RENDER_NODE:-/dev/dri/renderD128}"]
+    group_add: ["${RENDER_GID:?set RENDER_GID in .env}"]
