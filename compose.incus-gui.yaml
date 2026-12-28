@@ -1,0 +1,17 @@
+# Incusコンテナ内のDockerからX11を使う（compose.gui.yaml の代わり）
+services:
+  dev:
+    environment:
+      DISPLAY: ":0"
+      XAUTHORITY: /mnt/auth/Xauthority
+    volumes:
+      - type: bind
+        source: /mnt/x11-socket
+        target: /tmp/.X11-unix/X0
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /mnt/auth
+        target: /mnt/auth
+        read_only: true
+        bind: {create_host_path: false}
